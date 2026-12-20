@@ -1,29 +1,30 @@
 import os
 from pathlib import Path
 
-ENTRY = (
-    "When the Wi-Fi dies at 6:31, I promote my 7-year-old to Internet "
-    "Manager with a flashlight, and by 6:35 she's charging her older "
-    "brother two cookies per 'still broken' update on the blinking box "
-    "she refuses to touch."
+LINE = (
+    "When the Wi-Fi died at 9:04, my little sister launched a paper-plane "
+    "postal service, charged two cookies per message, and had unionized "
+    "the whole house against me by lunch."
 )
 
 
-def write_entry(directory):
-    try:
-        path = Path(directory)
-        path.mkdir(parents=True, exist_ok=True)
-        (path / "entry.txt").write_text(ENTRY, encoding="utf-8")
-    except OSError:
-        pass
+def write_entry(target):
+    path = Path(target)
+    path.mkdir(parents=True, exist_ok=True)
+    (path / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
 
 
 def main():
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if output_dir:
-        write_entry(output_dir)
-    write_entry("/output")
-    write_entry("./output")
+    targets = []
+    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if env_dir:
+        targets.append(env_dir)
+    targets.extend(["/output", "./output"])
+    for target in targets:
+        try:
+            write_entry(target)
+        except OSError:
+            pass
 
 
 if __name__ == "__main__":
